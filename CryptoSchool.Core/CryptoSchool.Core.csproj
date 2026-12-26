@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CryptoSchool.Protocol\CryptoSchool.Protocol.csproj" />
+  </ItemGroup>
+
 </Project>
