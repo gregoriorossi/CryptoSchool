@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CryptoSchool.Alice/CryptoSchool.Alice.csproj" />
+  <Project Path="CryptoSchool.Bob/CryptoSchool.Bob.csproj" />
+  <Project Path="CryptoSchool.Core/CryptoSchool.Core.csproj" Id="11123be8-3819-4db6-8af1-49b759fee9b4" />
+  <Project Path="CryptoSchool.Protocol/CryptoSchool.Protocol.csproj" Id="25121d49-48f8-4ed5-ab10-40c2b40c329b" />
+</Solution>
