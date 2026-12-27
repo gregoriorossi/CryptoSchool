@@ -8,6 +8,12 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.RegisterService(builder.Configuration);
 
+builder.Host.UseDefaultServiceProvider((context, options) =>
+{
+    options.ValidateScopes = true;
+    options.ValidateOnBuild = true;
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -4,7 +4,7 @@ namespace CryptoSchool.Core.Interfaces;
 
 public interface ICipherService
 {
-    string Encode(string message);
+    string Encrypt(string message);
 
-    string Decode(EncryptedMessageDto message);
+    string Decrypt(EncryptedMessageDto message);
 }

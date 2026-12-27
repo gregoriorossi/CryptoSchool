@@ -10,4 +10,8 @@
     <ProjectReference Include="..\CryptoSchool.Protocol\CryptoSchool.Protocol.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
+
 </Project>

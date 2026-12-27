@@ -18,6 +18,7 @@ public class ApiController : ControllerBase
     [HttpPost("send")]
     public IActionResult Send([FromBody] EncryptedMessageDto message)
     {
+        string encryptedMessage = _cipherService.Encrypt(message.message);
         // is valid message
         // correct algorithm
         // message contains only letters and spaces
@@ -25,7 +26,7 @@ public class ApiController : ControllerBase
         //var encryptedText = _cipherService.Encode(message);
 
         // add destination
-        return Ok("ok");
+        return Ok(encryptedMessage);
     }
 
     [HttpPost("receive")]

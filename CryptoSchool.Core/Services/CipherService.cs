@@ -5,13 +5,20 @@ namespace CryptoSchool.Core.Services;
 
 public class CipherService : ICipherService
 {
-    public string Decode(EncryptedMessageDto message)
+    private readonly ICaesarCipher _caesarCipher;
+
+    public CipherService(ICaesarCipher caesarCipher)
     {
-        throw new NotImplementedException();
+        _caesarCipher = caesarCipher;
     }
 
-    public string Encode(string message)
+    public string Decrypt(EncryptedMessageDto message)
     {
-        throw new NotImplementedException();
+       return _caesarCipher.Encrypt(message.message);
+    }
+
+    public string Encrypt(string message)
+    {
+        return _caesarCipher.Encrypt(message);
     }
 }
