@@ -1,13 +1,14 @@
 using CryptoSchool.Api.Common;
+using CryptoSchool.Api.Handlers;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
+builder.Services.AddProblemDetails();
 builder.Services.RegisterService(builder.Configuration);
-
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.Host.UseDefaultServiceProvider((context, options) =>
 {
     options.ValidateScopes = true;
@@ -16,11 +17,11 @@ builder.Host.UseDefaultServiceProvider((context, options) =>
 
 var app = builder.Build();
 
+app.UseExceptionHandler();
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 

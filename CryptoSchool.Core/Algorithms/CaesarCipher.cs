@@ -5,39 +5,54 @@ namespace CryptoSchool.Core.Algorithms;
 
 public class CaesarCipher : ICaesarCipher
 {
-    public static string Id => "caesar";
-
-    private readonly int _shiftBy;
     private readonly int _alphabetLength;
 
-    public CaesarCipher(int shiftBy, int alphabetLength)
+    public CaesarCipher(int alphabetLength)
     {
-        _shiftBy = shiftBy;
         _alphabetLength = alphabetLength;
     }
 
-    public string Encrypt(string message)
+    public string Encrypt(string message, int shiftBy)
     {
-        var charsToIndeces = message
-            .ToUpperInvariant()
-            .ToArray()
-            .Select((c) =>
-            {
-                int idx = AlphabetHelper.GetCharacterIndex(c);
-                return (idx + _shiftBy) % _alphabetLength;
-            });
-
-        var sb = new StringBuilder();
-        foreach(var idx in charsToIndeces)
+        var encryptedMessageSB = new StringBuilder();
+        foreach (var character in message)
         {
-            sb.Append(AlphabetHelper.GetCharacterByIndex(idx));
-        }
+            int idx = AlphabetHelper.GetCharacterIndex(character);
 
-        return sb.ToString();
+            if (idx == AlphabetHelper.WHITE_SPACE)
+            {
+                encryptedMessageSB.Append(' ');
+                continue;
+            }
+
+            int shiftedIdx = (idx + shiftBy) % _alphabetLength;
+            char encryptedCharacter = AlphabetHelper.GetCharacterByIndex(shiftedIdx);
+            encryptedMessageSB.Append(encryptedCharacter);
+        }
+        
+
+        return encryptedMessageSB.ToString();
     }
 
-    public string Decrypt(string message)
+    public string Decrypt(string message, int shiftBy)
     {
-        throw new NotImplementedException();
+        var decryptedMessageSB = new StringBuilder();
+        foreach (var character in message)
+        {
+            int idx = AlphabetHelper.GetCharacterIndex(character);
+
+            if (idx == AlphabetHelper.WHITE_SPACE)
+            {
+                decryptedMessageSB.Append(' ');
+                continue;
+            }
+
+            int shiftedIdx = (((idx - shiftBy) % _alphabetLength)+ _alphabetLength) % _alphabetLength;
+            char encryptedCharacter = AlphabetHelper.GetCharacterByIndex(shiftedIdx);
+            decryptedMessageSB.Append(encryptedCharacter);
+        }
+
+
+        return decryptedMessageSB.ToString();
     }
 }

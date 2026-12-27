@@ -14,7 +14,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CryptoSchool.Core\CryptoSchool.Core.csproj" />
-    <ProjectReference Include="..\CryptoSchool.Protocol\CryptoSchool.Protocol.csproj" />
   </ItemGroup>
 
 </Project>

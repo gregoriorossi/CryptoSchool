@@ -2,7 +2,7 @@
 
 public interface ICaesarCipher
 {
-    string Encrypt(string message);
+    string Encrypt(string message, int shiftBy);
 
-    string Decrypt(string message);
+    string Decrypt(string message, int shiftBy);
 }
